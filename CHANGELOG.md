@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- TS/JS: `analyze` and `bridge` also warn about a function that calls `process.emitWarning`
+  through an import. `import { emitWarning } from 'node:process'` (or `'process'`),
+  `import proc from 'process'`, `import * as proc from 'node:process'`,
+  `const { emitWarning } = process` and the `require('process')` forms are read like a literal
+  `process.emitWarning(...)`. Before, a function that used them was ported with no note. A
+  destructuring inside the function body is not recognised.
 - Python: `analyze` and `bridge` also warn about a function that logs or warns through a renamed
   import. `import logging as lg` (`lg.warning(...)`, `lg.getLogger(...)` loggers),
   `from logging import info, warning`, `import warnings as w` (`w.warn(...)`) and

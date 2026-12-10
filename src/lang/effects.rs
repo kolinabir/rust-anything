@@ -2149,7 +2149,8 @@ const PYTHON_LOG_METHODS: &[&str] = &[
 ];
 
 /// `aliases` maps the module's imported names to what they are in their module (`lg` ->
-/// `logging`, `warn` -> `warnings.warn`); the callers without Python imports pass none.
+/// `logging`, `warn` -> `warnings.warn`, `proc` -> `process`); a caller with no imports to
+/// read passes an empty map.
 pub fn port_warnings(
     lang: Lang,
     code: &str,

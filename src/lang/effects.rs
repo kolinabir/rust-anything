@@ -2169,7 +2169,13 @@ pub fn port_warnings(
                 out.push(LOGS_THROUGH_LOGGING.to_string());
             }
         }
-        Lang::Ts if calls("process.emitWarning(") => out.push(NODE_EMITS_WARNING.to_string()),
+        Lang::Ts
+            if names_of(aliases, "process", &["emitWarning"])
+                .iter()
+                .any(|n| calls(n)) =>
+        {
+            out.push(NODE_EMITS_WARNING.to_string());
+        }
         _ => {}
     }
     out
